@@ -13,6 +13,7 @@ import {
   BookOpen,
   Award,
   CheckCircle2,
+  Images,
 } from "lucide-react";
 import { HAVAN_PACKAGES, SITE_INFO } from "@/data/siteData";
 import { getWhatsAppUrl } from "@/utils/whatsapp";
@@ -68,6 +69,37 @@ const PANDIT_HIGHLIGHTS = [
   },
 ];
 
+const HOME_GALLERY_ITEMS = [
+  {
+    src: "/images/gallery/gallery-1.jpg",
+    title: {
+      hi: "वैदिक हवन कुंड एवं पूजन विधि",
+      en: "Vedic Havan Kund & Poojan",
+    },
+  },
+  {
+    src: "/images/gallery/gallery-3.jpg",
+    title: {
+      hi: "प्रज्वलित हवन कुंड एवं आहुति",
+      en: "Sacred Havan Fire & Aahuti",
+    },
+  },
+  {
+    src: "/images/gallery/gallery-4.jpg",
+    title: {
+      hi: "सामूहिक हवन एवं अनुष्ठान",
+      en: "Group Havan & Ritual",
+    },
+  },
+  {
+    src: "/images/mandir/nalkheda-mandir.jpg",
+    title: {
+      hi: "श्री माँ बगलामुखी सिद्धपीठ, नलखेड़ा",
+      en: "Maa Baglamukhi Siddhapeeth",
+    },
+  },
+];
+
 export default function HomePage() {
   const { t } = useLanguage();
   const [heroImgError, setHeroImgError] = useState(false);
@@ -75,7 +107,7 @@ export default function HomePage() {
 
   return (
     <div className="overflow-x-hidden">
-      {/* 1. Hero Section (Balanced Dark Maroon-Gold without harsh red glare) */}
+      {/* 1. Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#2b0907] via-[#45110d] to-[#1f0706] text-white border-b-4 border-saffron">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(245,158,11,0.18),transparent_55%)]" />
 
@@ -369,7 +401,59 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Testimonials Section */}
+      {/* 4. Gallery Glimpses Section on Home */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-7">
+        <div className="text-center space-y-2">
+          <p className="text-xs sm:text-sm font-bold text-saffron-dark tracking-wider">
+            {t("|| पावन अनुष्ठान झलकियां ||", "|| Sacred Ritual Glimpses ||")}
+          </p>
+          <h2 className="font-display text-2xl sm:text-4xl text-maroon-dark">
+            {t("हवन एवं मंदिर दर्शन गैलरी", "Havan & Mandir Glimpses")}
+          </h2>
+          <p className="text-xs sm:text-sm text-stone-700 max-w-2xl mx-auto">
+            {t(
+              "नलखेड़ा सिद्धपीठ में संपन्न होने वाले हवन एवं पूजन क्षणों की झलकियां",
+              "Glimpses of Vedic havans and sacred moments at Nalkheda Siddhapeeth"
+            )}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {HOME_GALLERY_ITEMS.map((item, idx) => (
+            <Link
+              key={idx}
+              href="/gallery"
+              className="card-lift group rounded-2xl overflow-hidden bg-white border-2 border-saffron/70 shadow-sm flex flex-col"
+            >
+              <div className="h-44 bg-stone-900 overflow-hidden">
+                <img
+                  src={item.src}
+                  alt={t(item.title.hi, item.title.en)}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-3.5 bg-gradient-to-b from-[#fffdf7] to-cream-card flex-1 flex items-center justify-between gap-2">
+                <span className="font-bold text-xs sm:text-sm text-maroon-dark">
+                  {t(item.title.hi, item.title.en)}
+                </span>
+                <ArrowRight className="w-4 h-4 text-saffron-dark shrink-0" />
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        <div className="text-center pt-1">
+          <Link
+            href="/gallery"
+            className="inline-flex items-center gap-2 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-bold px-6 py-3 text-xs sm:text-sm shadow transition"
+          >
+            <Images className="w-4 h-4 text-saffron-light" />
+            <span>{t("संपूर्ण गैलरी एवं वीडियो देखें →", "View Full Gallery & Videos →")}</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* 5. Testimonials Section */}
       <TestimonialsSection />
     </div>
   );
