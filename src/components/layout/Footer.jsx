@@ -166,7 +166,7 @@ export default function Footer() {
           <p>
             {t(
               SITE_INFO.copyright,
-              "© 2025 Acharya Deepak Purohit Ji. All Rights Reserved."
+              "© 2026 Acharya Deepak Purohit Ji. All Rights Reserved."
             )}
           </p>
 
