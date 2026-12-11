@@ -162,10 +162,10 @@ export default function Footer() {
 
       {/* Bottom Copyright & Prism Infotech Solution Credit */}
       <div className="border-t border-saffron/45 bg-[#2e0503]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left text-xs text-amber-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 pr-16 sm:pr-20 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left text-xs text-amber-100">
           <p>
             {t(
-              SITE_INFO.copyright,
+              "© 2026 आचार्य दीपक पुरोहित जी. All Rights Reserved.",
               "© 2026 Acharya Deepak Purohit Ji. All Rights Reserved."
             )}
           </p>

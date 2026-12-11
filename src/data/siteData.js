@@ -13,7 +13,7 @@ export const SITE_INFO = {
   whatsappNumber: "919351502082",
   email: "Purohitpurohit118@gmail.com",
   experienceText: "6 वर्षों का अनुभव",
-  copyright: "© 2025 आचार्य दीपक पुरोहित जी. All Rights Reserved.",
+  copyright: "© 2026 आचार्य दीपक पुरोहित जी. All Rights Reserved.",
 };
 
 export const NAV_LINKS = [
