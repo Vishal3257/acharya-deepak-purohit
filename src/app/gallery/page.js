@@ -199,51 +199,8 @@ export default function GalleryPage() {
       />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 md:py-16 space-y-14 md:space-y-16">
-        {/* 1. Videos Showcase Section */}
-        <div className="animate-fade-up rounded-2xl bg-gradient-to-br from-[#fffdf7] via-cream to-cream-card border-2 border-saffron/70 p-5 sm:p-8 shadow-md">
-          <SectionTitle
-            topTag="|| प्रत्यक्ष अनुष्ठान वीडियो ||"
-            title="हवन एवं अनुष्ठान वीडियो दर्शन"
-            subtitle="पावन मंत्रोच्चार, आहुति और मंदिर परिसर की जीवंत झलक देखें"
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-            {GALLERY_VIDEOS.map((vid) => (
-              <div
-                key={vid.id}
-                className="card-lift rounded-2xl overflow-hidden bg-white border-2 border-saffron/65 shadow-sm flex flex-col"
-              >
-                <div className="relative bg-stone-950 aspect-video">
-                  <video
-                    controls
-                    preload="metadata"
-                    poster={vid.poster}
-                    className="w-full h-full object-cover"
-                  >
-                    <source src={vid.src} type="video/mp4" />
-                    आपका ब्राउज़र वीडियो प्लेबैक सपोर्ट नहीं करता।
-                  </video>
-                </div>
-
-                <div className="p-4 sm:p-5 bg-gradient-to-b from-cream to-cream-card border-t border-saffron/40 flex-1">
-                  <div className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-maroon text-saffron-light mb-2">
-                    <Video className="w-3.5 h-3.5" />
-                    <span>वीडियो दर्शन</span>
-                  </div>
-                  <h2 className="font-bold text-sm sm:text-base text-maroon-dark">
-                    {vid.title}
-                  </h2>
-                  <p className="mt-1.5 text-xs sm:text-sm text-stone-700 leading-relaxed">
-                    {vid.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* 2. Complete Photo Gallery */}
-        <div className="animate-fade-up-delay-1">
+        {/* 1. Photo Gallery First */}
+        <div className="animate-fade-up">
           <SectionTitle
             topTag="|| संपूर्ण चित्र संग्रह ||"
             title="हवन, मंदिर एवं अनुष्ठान की सभी झलकियां"
@@ -295,9 +252,9 @@ export default function GalleryPage() {
                     <span className="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-saffron-dark border border-saffron/45 mb-2">
                       {item.category}
                     </span>
-                    <h3 className="font-bold text-sm sm:text-base text-maroon-dark">
+                    <h2 className="font-bold text-sm sm:text-base text-maroon-dark">
                       {item.title}
-                    </h3>
+                    </h2>
                     <p className="mt-1.5 text-xs sm:text-sm text-stone-700 leading-relaxed">
                       {item.activity}
                     </p>
@@ -319,6 +276,49 @@ export default function GalleryPage() {
                       <span>बड़ा देखें</span>
                     </button>
                   </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 2. Videos Section Placed at the End */}
+        <div className="animate-fade-up-delay-1 rounded-2xl bg-gradient-to-br from-[#fffdf7] via-cream to-cream-card border-2 border-saffron/70 p-5 sm:p-8 shadow-md">
+          <SectionTitle
+            topTag="|| प्रत्यक्ष अनुष्ठान वीडियो ||"
+            title="हवन एवं अनुष्ठान वीडियो दर्शन"
+            subtitle="पावन मंत्रोच्चार, आहुति और मंदिर परिसर की जीवंत झलक देखें"
+          />
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+            {GALLERY_VIDEOS.map((vid) => (
+              <div
+                key={vid.id}
+                className="card-lift rounded-2xl overflow-hidden bg-white border-2 border-saffron/65 shadow-sm flex flex-col"
+              >
+                <div className="relative bg-stone-950 aspect-video">
+                  <video
+                    controls
+                    preload="metadata"
+                    poster={vid.poster}
+                    className="w-full h-full object-cover"
+                  >
+                    <source src={vid.src} type="video/mp4" />
+                    आपका ब्राउज़र वीडियो प्लेबैक सपोर्ट नहीं करता।
+                  </video>
+                </div>
+
+                <div className="p-4 sm:p-5 bg-gradient-to-b from-cream to-cream-card border-t border-saffron/40 flex-1">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-maroon text-saffron-light mb-2">
+                    <Video className="w-3.5 h-3.5" />
+                    <span>वीडियो दर्शन</span>
+                  </div>
+                  <h3 className="font-bold text-sm sm:text-base text-maroon-dark">
+                    {vid.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs sm:text-sm text-stone-700 leading-relaxed">
+                    {vid.desc}
+                  </p>
                 </div>
               </div>
             ))}

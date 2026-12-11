@@ -73,7 +73,7 @@ export const HAVAN_PACKAGES = [
     title: "सामान्य हवन",
     subtitle: "सुख-शांति एवं समृद्धि हेतु",
     price: "₹2,850",
-    duration: "2 - 3 घंटे",
+    duration: "45-60 मिनट",
     pandits: "1 - 2 वैदिक पंडित",
     image: "/images/havan/samanya-havan.jpg",
     shortDesc:
@@ -97,7 +97,7 @@ export const HAVAN_PACKAGES = [
     title: "विशेष हवन",
     subtitle: "मनोकामना एवं ग्रह शांति हेतु",
     price: "₹5,600",
-    duration: "3 - 4 घंटे",
+    duration: "1 - 1:30 घंटे",
     pandits: "2 वैदिक पंडित",
     image: "/images/havan/vishesh-havan.jpg",
     shortDesc:
@@ -121,7 +121,7 @@ export const HAVAN_PACKAGES = [
     title: "महाविशेष हवन",
     subtitle: "(ललिता त्रिपुरसुंदरी)",
     price: "₹11,700",
-    duration: "5 - 6 घंटे",
+    duration: " 2 घंटे",
     pandits: "3 - 5 विद्वान पंडित",
     image: "/images/havan/mahavishesh-havan.jpg",
     shortDesc:
@@ -145,7 +145,7 @@ export const HAVAN_PACKAGES = [
     title: "विशेष लाल मिर्च हवन",
     subtitle: "(108 जड़ी-बूटी सहित)",
     price: "₹11,700",
-    duration: "4 - 5 घंटे",
+    duration: " 3 घंटे",
     pandits: "3 वैदिक पंडित",
     image: "/images/havan/lal-mirch-havan.jpg",
     shortDesc:
