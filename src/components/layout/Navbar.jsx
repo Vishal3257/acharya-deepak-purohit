@@ -6,12 +6,23 @@ import { usePathname } from "next/navigation";
 import { Menu, X, Phone } from "lucide-react";
 import { NAV_LINKS, SITE_INFO } from "@/data/siteData";
 import { getWhatsAppUrl } from "@/utils/whatsapp";
+import { useLanguage } from "@/context/LanguageContext";
 import WhatsAppIcon from "@/components/shared/WhatsAppIcon";
+
+const NAV_LABELS_EN = {
+  "/": "Home",
+  "/about": "About",
+  "/mandir": "Mandir",
+  "/pooja-havan": "Pooja & Havan",
+  "/gallery": "Gallery",
+  "/contact": "Contact",
+};
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [logoError, setLogoError] = useState(false);
   const pathname = usePathname();
+  const { t } = useLanguage();
 
   const isActive = (href) => {
     if (href === "/") return pathname === "/";
@@ -21,7 +32,6 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-30 bg-gradient-to-r from-[#fff8eb] via-[#fffdf7] to-[#fff8eb] border-b-2 border-saffron/70 shadow-sm">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 md:h-20 flex items-center justify-between gap-2">
-        {/* Brand Logo & Title */}
         <Link
           href="/"
           onClick={() => setMobileOpen(false)}
@@ -30,7 +40,7 @@ export default function Navbar() {
           {!logoError ? (
             <img
               src="/images/logo.png"
-              alt={`${SITE_INFO.name} Logo`}
+              alt={t(`${SITE_INFO.name} लोगो`, `${SITE_INFO.name} Logo`)}
               onError={() => setLogoError(true)}
               className="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-saffron shadow shrink-0 bg-white"
             />
@@ -42,15 +52,14 @@ export default function Navbar() {
 
           <div className="leading-tight truncate">
             <div className="font-bold text-sm sm:text-xl text-maroon-dark truncate">
-              {SITE_INFO.name}
+              {t(SITE_INFO.name, "Acharya Deepak Purohit Ji")}
             </div>
             <div className="text-[10px] sm:text-xs font-medium text-saffron-dark truncate">
-              {SITE_INFO.tagline}
+              {t(SITE_INFO.tagline, "Vedic Havan & Sacred Rituals")}
             </div>
           </div>
         </Link>
 
-        {/* Desktop Nav Links */}
         <nav
           aria-label="Main Navigation"
           className="hidden lg:flex items-center gap-1 xl:gap-1.5"
@@ -67,37 +76,35 @@ export default function Navbar() {
                     : "text-maroon-dark hover:bg-saffron/15 hover:text-maroon"
                 }`}
               >
-                {item.name}
+                {t(item.name, NAV_LABELS_EN[item.href] || item.name)}
               </Link>
             );
           })}
         </nav>
 
-        {/* Right Call & WhatsApp Buttons */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <a
             href={`tel:${SITE_INFO.phone}`}
-            aria-label="कॉल करें"
-            title={`कॉल करें: ${SITE_INFO.phoneDisplay}`}
+            aria-label={t("कॉल करें", "Call Now")}
+            title={`${t("कॉल करें", "Call")}: ${SITE_INFO.phoneDisplay}`}
             className="inline-flex items-center justify-center gap-1.5 rounded-full bg-maroon hover:bg-maroon-dark text-white text-xs sm:text-sm font-bold px-2.5 sm:px-3.5 py-2 shadow border border-saffron-light/60 transition"
           >
             <Phone className="w-4 h-4 text-saffron-light shrink-0" />
-            <span className="hidden xl:inline">Call</span>
+            <span className="hidden xl:inline">{t("कॉल करें", "Call")}</span>
           </a>
 
           <a
             href={getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="WhatsApp पर मैसेज करें"
-            title="WhatsApp पर मैसेज करें"
+            aria-label={t("WhatsApp पर मैसेज करें", "Message on WhatsApp")}
+            title={t("WhatsApp पर मैसेज करें", "Message on WhatsApp")}
             className="inline-flex items-center justify-center gap-1.5 rounded-full bg-whatsapp hover:brightness-105 text-white text-xs sm:text-sm font-bold px-2.5 sm:px-3.5 py-2 shadow border border-white/60 transition"
           >
             <WhatsAppIcon className="w-4 h-4 shrink-0" />
             <span className="hidden xl:inline">WhatsApp</span>
           </a>
 
-          {/* Mobile Hamburger Button */}
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -109,7 +116,6 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
       {mobileOpen && (
         <div className="lg:hidden bg-cream border-t border-saffron/40 px-4 py-3.5 space-y-1.5 shadow-lg">
           {NAV_LINKS.map((item) => {
@@ -125,7 +131,7 @@ export default function Navbar() {
                     : "text-maroon-dark hover:bg-saffron/15"
                 }`}
               >
-                {item.name}
+                {t(item.name, NAV_LABELS_EN[item.href] || item.name)}
               </Link>
             );
           })}
@@ -136,7 +142,7 @@ export default function Navbar() {
               className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-maroon text-white font-bold py-2.5 px-3 text-xs"
             >
               <Phone className="w-4 h-4 text-saffron-light" />
-              <span>कॉल करें</span>
+              <span>{t("कॉल करें", "Call Now")}</span>
             </a>
             <a
               href={getWhatsAppUrl()}

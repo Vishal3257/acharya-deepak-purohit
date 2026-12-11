@@ -1,5 +1,16 @@
+"use client";
+
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Home } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
+
+function resolveText(value, t) {
+  if (!value) return "";
+  if (typeof value === "object" && "hi" in value) {
+    return t(value.hi, value.en || value.hi);
+  }
+  return value;
+}
 
 export default function PageHeader({
   title,
@@ -7,46 +18,43 @@ export default function PageHeader({
   breadcrumbLabel,
   bgImage = "/images/hero/pandit-havan-hero.jpg",
 }) {
+  const { t } = useLanguage();
+
+  const resolvedTitle = resolveText(title, t);
+  const resolvedSubtitle = resolveText(subtitle, t);
+  const resolvedBreadcrumb = resolveText(breadcrumbLabel, t);
+
   return (
-    <section className="relative overflow-hidden border-b-2 border-saffron bg-stone-900 text-white">
-      {/* Clear Background Photo */}
+    <section className="relative overflow-hidden bg-maroon-dark text-white border-b-2 border-saffron">
       <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-cover bg-center opacity-75"
-        style={{ backgroundImage: `url("${bgImage}")` }}
+        className="absolute inset-0 bg-cover bg-center opacity-25"
+        style={{ backgroundImage: `url('${bgImage}')` }}
       />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 text-center">
+        <div className="inline-flex items-center gap-1.5 text-xs text-amber-200/90 mb-3 bg-black/30 px-3 py-1 rounded-full border border-saffron/40">
+          <Link href="/" className="inline-flex items-center gap-1 hover:text-white">
+            <Home className="w-3.5 h-3.5" />
+            <span>{t("होम", "Home")}</span>
+          </Link>
+          {resolvedBreadcrumb && (
+            <>
+              <ChevronRight className="w-3.5 h-3.5 text-saffron-light" />
+              <span className="font-semibold text-saffron-light">
+                {resolvedBreadcrumb}
+              </span>
+            </>
+          )}
+        </div>
 
-      {/* Light Readability Gradient (Less Red Tint, Clearer Photo) */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/25"
-      />
-
-      {/* Content */}
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-11 sm:py-14 md:py-16 text-center">
-        <h1 className="font-display text-2xl sm:text-4xl md:text-5xl text-white drop-shadow-md">
-          {title}
+        <h1 className="font-display text-2xl sm:text-4xl md:text-5xl text-white drop-shadow">
+          {resolvedTitle}
         </h1>
 
-        {subtitle && (
-          <p className="mt-2.5 text-xs sm:text-base md:text-lg text-amber-100 max-w-2xl mx-auto leading-relaxed drop-shadow-xs">
-            {subtitle}
+        {resolvedSubtitle && (
+          <p className="mt-2.5 text-xs sm:text-sm md:text-base text-amber-100 max-w-2xl mx-auto leading-relaxed">
+            {resolvedSubtitle}
           </p>
         )}
-
-        {/* Breadcrumb */}
-        <nav
-          aria-label="Breadcrumb"
-          className="mt-5 inline-flex items-center gap-1.5 text-xs sm:text-sm bg-black/55 backdrop-blur-xs border border-amber-200/40 px-3.5 py-1.5 rounded-full text-amber-100"
-        >
-          <Link href="/" className="hover:text-saffron-light font-semibold transition">
-            Home
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-saffron-light" />
-          <span className="text-saffron-light font-bold">
-            {breadcrumbLabel || title}
-          </span>
-        </nav>
       </div>
     </section>
   );

@@ -12,10 +12,21 @@ import {
 } from "lucide-react";
 import { NAV_LINKS, SITE_INFO } from "@/data/siteData";
 import { getWhatsAppUrl } from "@/utils/whatsapp";
+import { useLanguage } from "@/context/LanguageContext";
 import WhatsAppIcon from "@/components/shared/WhatsAppIcon";
+
+const NAV_LABELS_EN = {
+  "/": "Home",
+  "/about": "About",
+  "/mandir": "Mandir",
+  "/pooja-havan": "Pooja & Havan",
+  "/gallery": "Gallery",
+  "/contact": "Contact",
+};
 
 export default function Footer() {
   const [logoError, setLogoError] = useState(false);
+  const { t } = useLanguage();
 
   return (
     <footer className="relative bg-gradient-to-b from-maroon via-maroon-dark to-[#3b0704] text-amber-100 border-t-4 border-saffron mt-10">
@@ -34,7 +45,7 @@ export default function Footer() {
             {!logoError ? (
               <img
                 src="/images/logo.png"
-                alt={`${SITE_INFO.name} Logo`}
+                alt={t(`${SITE_INFO.name} लोगो`, `${SITE_INFO.name} Logo`)}
                 onError={() => setLogoError(true)}
                 className="w-12 h-12 rounded-full object-cover border-2 border-saffron-light shadow bg-white shrink-0"
               />
@@ -45,16 +56,19 @@ export default function Footer() {
             )}
             <div>
               <p className="font-bold text-lg sm:text-xl text-white leading-tight">
-                {SITE_INFO.name}
+                {t(SITE_INFO.name, "Acharya Deepak Purohit Ji")}
               </p>
               <p className="text-xs text-saffron-light font-semibold mt-0.5">
-                {SITE_INFO.tagline}
+                {t(SITE_INFO.tagline, "Vedic Havan & Sacred Rituals")}
               </p>
             </div>
           </Link>
 
           <p className="text-xs sm:text-sm text-amber-100/95 leading-relaxed">
-            {SITE_INFO.location} में शुद्ध एवं वैदिक मंत्रोच्चार के साथ सामान्य हवन, विशेष हवन, महाविशेष ललिता त्रिपुरसुंदरी हवन, विशेष लाल मिर्च हवन (108 जड़ी-बूटी सहित) एवं धार्मिक अनुष्ठान सेवा।
+            {t(
+              `${SITE_INFO.location} में शुद्ध एवं वैदिक मंत्रोच्चार के साथ सामान्य हवन, विशेष हवन, महाविशेष ललिता त्रिपुरसुंदरी हवन, विशेष लाल मिर्च हवन (108 जड़ी-बूटी सहित) एवं धार्मिक अनुष्ठान सेवा।`,
+              "Pure Vedic Havan & religious ritual services in Nalkheda (M.P.), including Samanya Havan, Vishesh Havan, Mahavishesh Lalita Tripurasundari Havan, and Special Red Chilli Havan with 108 herbs."
+            )}
           </p>
 
           <div className="flex flex-wrap items-center gap-2.5 pt-1">
@@ -63,7 +77,7 @@ export default function Footer() {
               className="inline-flex items-center gap-2 rounded-xl bg-saffron hover:bg-saffron-light text-maroon-dark font-extrabold px-4 py-2.5 text-xs shadow transition"
             >
               <Phone className="w-4 h-4 shrink-0" />
-              <span>कॉल करें</span>
+              <span>{t("कॉल करें", "Call Now")}</span>
             </a>
 
             <a
@@ -82,7 +96,7 @@ export default function Footer() {
         <div className="lg:col-span-3 space-y-3">
           <h3 className="font-bold text-sm sm:text-base text-white flex items-center gap-1.5 border-b border-saffron/40 pb-2">
             <Sparkles className="w-4 h-4 text-saffron-light shrink-0" />
-            <span>त्वरित लिंक</span>
+            <span>{t("त्वरित लिंक", "Quick Links")}</span>
           </h3>
           <ul className="space-y-2 text-xs sm:text-sm">
             {NAV_LINKS.map((link) => (
@@ -92,7 +106,7 @@ export default function Footer() {
                   className="inline-flex items-center gap-1.5 text-amber-100/95 hover:text-saffron-light transition"
                 >
                   <ChevronRight className="w-3.5 h-3.5 text-saffron-light shrink-0" />
-                  <span>{link.name}</span>
+                  <span>{t(link.name, NAV_LABELS_EN[link.href] || link.name)}</span>
                 </Link>
               </li>
             ))}
@@ -103,13 +117,18 @@ export default function Footer() {
         <div className="lg:col-span-4 space-y-3">
           <h3 className="font-bold text-sm sm:text-base text-white flex items-center gap-1.5 border-b border-saffron/40 pb-2">
             <Sparkles className="w-4 h-4 text-saffron-light shrink-0" />
-            <span>संपर्क एवं पता</span>
+            <span>{t("संपर्क एवं पता", "Contact & Address")}</span>
           </h3>
 
           <div className="space-y-3 text-xs sm:text-sm text-amber-100/95">
             <div className="flex items-start gap-2.5">
               <MapPin className="w-4 h-4 text-saffron-light shrink-0 mt-0.5" />
-              <span className="leading-relaxed">{SITE_INFO.address}</span>
+              <span className="leading-relaxed">
+                {t(
+                  SITE_INFO.address,
+                  "Maa Baglamukhi Mandir Marg, Nalkheda, Dist. Agar-Malwa, Madhya Pradesh - 465445"
+                )}
+              </span>
             </div>
 
             <a
@@ -127,7 +146,7 @@ export default function Footer() {
               className="flex items-center gap-2.5 hover:text-saffron-light transition"
             >
               <WhatsAppIcon className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>WhatsApp पर सीधा संदेश</span>
+              <span>{t("WhatsApp पर सीधा संदेश", "Direct WhatsApp Message")}</span>
             </a>
 
             <a
@@ -141,10 +160,15 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom Copyright & Prism Infotech Solution Credit (Maroon-Gold Theme) */}
+      {/* Bottom Copyright & Prism Infotech Solution Credit */}
       <div className="border-t border-saffron/45 bg-[#2e0503]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left text-xs text-amber-100">
-          <p>{SITE_INFO.copyright}</p>
+          <p>
+            {t(
+              SITE_INFO.copyright,
+              "© 2025 Acharya Deepak Purohit Ji. All Rights Reserved."
+            )}
+          </p>
 
           <a
             href="https://prisminfotechsolution.com/"
