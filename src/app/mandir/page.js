@@ -11,6 +11,8 @@ import {
   Landmark,
   Navigation,
   PhoneCall,
+  BookOpen,
+  ScrollText,
 } from "lucide-react";
 import PageHeader from "@/components/shared/PageHeader";
 import SectionTitle from "@/components/shared/SectionTitle";
@@ -46,6 +48,45 @@ const MANDIR_GALLERY = [
     title: {
       hi: "यज्ञशाला एवं वैदिक हवन परिसर",
       en: "Yajnashala & Vedic Havan Arena",
+    },
+  },
+];
+
+const HERITAGE_CARDS = [
+  {
+    icon: ScrollText,
+    tag: { hi: "प्राचीनता एवं काल", en: "Antiquity & Era" },
+    title: {
+      hi: "यह मंदिर कब का माना जाता है?",
+      en: "How Old Is This Temple Believed to Be?",
+    },
+    desc: {
+      hi: "लोकमान्यता और पौराणिक संदर्भों के अनुसार नलखेड़ा स्थित माँ बगलामुखी सिद्धपीठ की साधना-परंपरा द्वापर/महाभारत काल से जुड़ी मानी जाती है। समय-समय पर मंदिर परिसर का जीर्णोद्धार और विस्तार होता रहा है, लेकिन यहाँ की आध्यात्मिक एवं तांत्रिक-वैदिक परंपरा अत्यंत प्राचीन मानी जाती है।",
+      en: "According to tradition and Puranic lore, the sadhana heritage of Maa Baglamukhi Siddhapeeth in Nalkheda dates back to the Mahabharata era. While the structures were renovated and expanded over time, its spiritual and Vedic-Tantric tradition is regarded as ancient.",
+    },
+  },
+  {
+    icon: BookOpen,
+    tag: { hi: "पौराणिक कथा", en: "Mythological Legend" },
+    title: {
+      hi: "महाभारत कालीन पौराणिक कथा",
+      en: "Puranic Story from the Mahabharata Era",
+    },
+    desc: {
+      hi: "पौराणिक मान्यता के अनुसार कौरवों के विरुद्ध धर्मयुद्ध में विजय प्राप्त करने के लिए भगवान श्रीकृष्ण ने युधिष्ठिर को माँ बगलामुखी की आराधना का मार्ग दिखाया। मान्यता है कि इसी पावन स्थल पर विधिपूर्वक पूजन व हवन साधना से पांडवों को धर्म-विजय और संरक्षण का आशीर्वाद प्राप्त हुआ।",
+      en: "According to tradition, ahead of the decisive battle against the Kauravas, Lord Krishna guided Yudhishthira to worship Maa Baglamukhi. Devotees believe ritual worship and havan performed here bestowed divine protection and victory for righteousness.",
+    },
+  },
+  {
+    icon: Waves,
+    tag: { hi: "पवित्र नदी", en: "Sacred River" },
+    title: {
+      hi: "लखुंदर नदी का महत्व एवं कथा",
+      en: "Significance & Lore of Lakhundar River",
+    },
+    desc: {
+      hi: "मंदिर के समीप प्रवाहित होने वाली नदी को स्थानीय परंपरा में लखुंदर (या लक्ष्मण) नदी कहा जाता है। मान्यता है कि वनवास या साधना काल में लक्ष्मण जी से जुड़ा संदर्भ इस नदी के नाम के साथ जोड़ा जाता है। इसके शांत तट पर स्नान, संकल्प और जप-अनुष्ठान को अत्यंत पुण्यकारी माना जाता है।",
+      en: "The river flowing beside the temple is locally known as the Lakhundar (or Lakshmana) River, associated in folklore with Lord Lakshmana. Bathing, taking sankalp, and performing mantra japa along its peaceful banks is considered deeply auspicious.",
     },
   },
 ];
@@ -100,15 +141,15 @@ export default function MandirPage() {
           en: "Maa Baglamukhi Siddhapeeth, Nalkheda",
         }}
         subtitle={{
-          hi: "पावन इतिहास, आध्यात्मिक महत्व, लखुंदर नदी तट एवं यात्रा मार्गदर्शन",
-          en: "Sacred history, spiritual significance, Lakhundar riverbank, and travel guide",
+          hi: "पावन इतिहास, पौराणिक कथा, लखुंदर नदी तट एवं यात्रा मार्गदर्शन",
+          en: "Sacred history, Puranic legend, Lakhundar riverbank, and travel guide",
         }}
         breadcrumbLabel={{ hi: "मंदिर", en: "Mandir" }}
         bgImage="/images/mandir/nalkheda-mandir.jpg"
       />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 md:py-16 space-y-14">
-        {/* 1. History & Spiritual Significance */}
+        {/* 1. Overview & Temple Photos */}
         <div className="animate-fade-up grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-2xl bg-gradient-to-br from-[#fffdf7] via-cream to-cream-card border-2 border-saffron/70 p-5 sm:p-8 shadow-md">
           <div className="lg:col-span-6 space-y-4">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 border border-saffron/60 text-saffron-dark text-xs font-bold">
@@ -125,32 +166,17 @@ export default function MandirPage() {
 
             <p className="text-xs sm:text-sm md:text-base text-stone-800 leading-relaxed">
               {t(
-                "मध्यप्रदेश के आगर-मालवा जिले में पुण्य सलिला लखुंदर (लक्ष्मण) नदी के तट पर स्थित नलखेड़ा का श्री माँ बगलामुखी मंदिर विश्व प्रसिद्ध तांत्रिक एवं वैदिक सिद्धपीठों में गिना जाता है। मान्यता है कि महाभारत काल में भगवान श्रीकृष्ण के मार्गदर्शन में युधिष्ठिर ने विजय प्राप्ति हेतु यहाँ साधना की थी।",
-                "Located on the banks of the sacred Lakhundar River in Agar-Malwa district of Madhya Pradesh, the Maa Baglamukhi Temple in Nalkheda is one of India's most revered Siddhapeeths. According to tradition, Yudhishthira performed worship here under Lord Krishna's guidance during the Mahabharata era."
+                "मध्यप्रदेश के आगर-मालवा जिले में पुण्य सलिला लखुंदर नदी के तट पर स्थित नलखेड़ा का श्री माँ बगलामुखी मंदिर देश के प्रमुख सिद्धपीठों में प्रतिष्ठित है। यहाँ माँ पीताम्बरा (बगलामुखी) के साथ माँ महालक्ष्मी एवं माँ महासरस्वती के स्वरूप विराजमान हैं।",
+                "Located on the banks of the sacred Lakhundar River in Agar-Malwa district of Madhya Pradesh, Maa Baglamukhi Temple in Nalkheda is revered among India's prominent Siddhapeeths, honoring Maa Pitambara alongside Maa Mahalakshmi and Maa Mahasaraswati."
               )}
             </p>
 
             <p className="text-xs sm:text-sm md:text-base text-stone-700 leading-relaxed">
               {t(
-                "यहाँ माँ पीताम्बरा (बगलामुखी) के साथ-साथ माँ महालक्ष्मी एवं माँ महासरस्वती के दिव्य स्वरूप विराजमान हैं। पीले वस्त्र, पीले पुष्प एवं हल्दी की माला अर्पित कर भक्तगण अपनी मनोकामनाओं की पूर्ति हेतु हवन एवं अनुष्ठान करते हैं।",
-                "Alongside Maa Pitambara (Baglamukhi), divine forms of Maa Mahalakshmi and Maa Mahasaraswati reside here. Devotees offer yellow attire, yellow flowers, and turmeric garlands while performing havan for peace, protection, and fulfillment of wishes."
+                "श्रद्धालु यहाँ पीले वस्त्र, पीले पुष्प, हल्दी की माला एवं शुद्ध हवन सामग्री अर्पित करके सुख-शांति, बाधा निवारण व मनोकामना पूर्ति के लिए अनुष्ठान कराते हैं।",
+                "Devotees offer yellow attire, yellow flowers, turmeric garlands, and pure offerings while performing rituals for peace, protection from obstacles, and fulfillment of vows."
               )}
             </p>
-
-            <div className="rounded-xl bg-amber-100/80 border border-saffron/60 p-4 flex items-start gap-3">
-              <Waves className="w-5 h-5 text-maroon shrink-0 mt-0.5" />
-              <div className="text-xs sm:text-sm text-stone-800">
-                <p className="font-bold text-maroon-dark">
-                  {t("लखुंदर नदी एवं श्मशान तीर्थ का महत्व", "Significance of Lakhundar River")}
-                </p>
-                <p className="mt-1">
-                  {t(
-                    "मंदिर के समीप बहती लखुंदर नदी और शांत प्राकृतिक वातावरण इस स्थान को साधना, जप एवं वैदिक हवन के लिए अत्यंत ऊर्जावान बनाता है।",
-                    "The serene flow of the Lakhundar River beside the temple creates an auspicious, spiritually charged environment for meditation, mantra japa, and Vedic havan."
-                  )}
-                </p>
-              </div>
-            </div>
           </div>
 
           <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4">
@@ -174,7 +200,47 @@ export default function MandirPage() {
           </div>
         </div>
 
-        {/* 2. How to Reach Nalkheda */}
+        {/* 2. Antiquity, Puranic Story & Lakhundar River */}
+        <div>
+          <SectionTitle
+            topTag={t("|| इतिहास, कथा एवं नदी महत्व ||", "|| Heritage, Legend & River Lore ||")}
+            title={t(
+              "मंदिर की प्राचीनता, पौराणिक कथा व लखुंदर नदी",
+              "Antiquity, Puranic Story & Lakhundar River"
+            )}
+            subtitle={t(
+              "नलखेड़ा सिद्धपीठ से जुड़ी पारंपरिक धार्मिक मान्यताएं और पवित्र स्थान का परिचय",
+              "Traditional lore and sacred significance associated with Nalkheda Siddhapeeth"
+            )}
+          />
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+            {HERITAGE_CARDS.map((card, idx) => {
+              const Icon = card.icon;
+              return (
+                <div
+                  key={idx}
+                  className="card-lift rounded-2xl bg-gradient-to-b from-[#fffdf7] to-cream-card border-2 border-saffron/70 p-5 sm:p-6 shadow-xs space-y-3"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-maroon text-saffron-light flex items-center justify-center shadow">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <span className="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-saffron-dark border border-saffron/45">
+                    {t(card.tag.hi, card.tag.en)}
+                  </span>
+                  <h3 className="font-bold text-base sm:text-lg text-maroon-dark">
+                    {t(card.title.hi, card.title.en)}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                    {t(card.desc.hi, card.desc.en)}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 3. How to Reach Nalkheda */}
         <div>
           <SectionTitle
             topTag={t("|| यात्रा मार्गदर्शन ||", "|| Travel Guide ||")}
@@ -211,7 +277,7 @@ export default function MandirPage() {
           </div>
         </div>
 
-        {/* 3. Embedded Google Map + CTA */}
+        {/* 4. Embedded Google Map + CTA */}
         <div className="rounded-2xl overflow-hidden border-2 border-saffron shadow-md bg-white">
           <div className="bg-maroon-dark text-white px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div className="flex items-center gap-2 text-xs sm:text-sm font-bold">

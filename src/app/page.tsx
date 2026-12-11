@@ -10,6 +10,9 @@ import {
   MapPin,
   ArrowRight,
   Compass,
+  BookOpen,
+  Award,
+  CheckCircle2,
 } from "lucide-react";
 import { HAVAN_PACKAGES, SITE_INFO } from "@/data/siteData";
 import { getWhatsAppUrl } from "@/utils/whatsapp";
@@ -46,19 +49,39 @@ const PACKAGE_EN: Record<string, PackageTranslation> = {
   },
 };
 
+const PANDIT_HIGHLIGHTS = [
+  {
+    hi: "श्री माँ बगलामुखी सिद्धपीठ, नलखेड़ा में वैदिक हवन एवं विशेष अनुष्ठानों का अनुभव",
+    en: "Experienced in Vedic havans and specialized rituals at Maa Baglamukhi Siddhapeeth, Nalkheda",
+  },
+  {
+    hi: "संकल्प, कलश पूजन, शुद्ध समिधा व दुर्लभ जड़ी-बूटियों के साथ शास्त्रोक्त विधि",
+    en: "Scriptural procedure with sankalp, kalash pooja, pure samidha, and rare herbs",
+  },
+  {
+    hi: "श्रद्धालुओं के नाम, गोत्र व उद्देश्य के अनुसार स्पष्ट मार्गदर्शन और पारदर्शी व्यवस्था",
+    en: "Clear guidance based on devotee's name, gotra, and sankalp with organized arrangements",
+  },
+  {
+    hi: "प्रत्यक्ष उपस्थित श्रद्धालुओं के साथ-साथ दूरस्थ संकल्प अनुष्ठान की सुविधा",
+    en: "Support both for devotees visiting in person and those joining via sankalp",
+  },
+];
+
 export default function HomePage() {
   const { t } = useLanguage();
   const [heroImgError, setHeroImgError] = useState(false);
+  const [panditImgError, setPanditImgError] = useState(false);
 
   return (
     <div className="overflow-x-hidden">
-      {/* 1. Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-maroon-dark via-maroon to-[#3b0704] text-white border-b-4 border-saffron">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(245,158,11,0.22),transparent_55%)]" />
+      {/* 1. Hero Section (Balanced Dark Maroon-Gold without harsh red glare) */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#2b0907] via-[#45110d] to-[#1f0706] text-white border-b-4 border-saffron">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(245,158,11,0.18),transparent_55%)]" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-7 space-y-4 sm:space-y-5 text-center lg:text-left animate-fade-up">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 border border-saffron-light/60 text-saffron-light text-xs sm:text-sm font-bold">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-500/15 border border-saffron-light/60 text-saffron-light text-xs sm:text-sm font-bold">
               <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               <span>
                 {t(
@@ -108,7 +131,7 @@ export default function HomePage() {
 
               <Link
                 href="/pooja-havan"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-amber-200/50 font-bold px-5 py-3 text-xs sm:text-sm transition"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/12 hover:bg-white/20 text-white border border-amber-200/45 font-bold px-5 py-3 text-xs sm:text-sm transition"
               >
                 <span>{t("सभी हवन पैकेज", "All Havan Packages")}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
@@ -174,7 +197,80 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Featured Havan Packages */}
+      {/* 2. Acharya / Pandit Ji Dedicated Section */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14">
+        <div className="rounded-2xl bg-gradient-to-br from-[#fffdf7] via-cream to-cream-card border-2 border-saffron/70 p-5 sm:p-8 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <div className="lg:col-span-4">
+            <div className="rounded-2xl overflow-hidden border-2 border-saffron shadow bg-stone-900 aspect-4/3">
+              {!panditImgError ? (
+                <img
+                  src="/images/hero/acharya-portrait.jpg"
+                  alt={t(SITE_INFO.name, "Acharya Deepak Purohit Ji")}
+                  onError={() => setPanditImgError(true)}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center bg-maroon-dark text-saffron-light font-display text-2xl">
+                  {t(SITE_INFO.name, "Acharya Deepak Purohit Ji")}
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="lg:col-span-8 space-y-3.5">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 border border-saffron/55 text-saffron-dark text-xs font-bold">
+              <Award className="w-3.5 h-3.5" />
+              <span>
+                {t(
+                  "|| आचार्य परिचय एवं अनुष्ठान सेवा ||",
+                  "|| Acharya Profile & Ritual Guidance ||"
+                )}
+              </span>
+            </div>
+
+            <h2 className="font-display text-2xl sm:text-3xl text-maroon-dark">
+              {t(
+                `${SITE_INFO.name} — वैदिक हवन एवं अनुष्ठान मार्गदर्शक`,
+                "Acharya Deepak Purohit Ji — Vedic Havan & Ritual Guide"
+              )}
+            </h2>
+
+            <p className="text-xs sm:text-sm md:text-base text-stone-700 leading-relaxed">
+              {t(
+                "श्री माँ बगलामुखी सिद्धपीठ, नलखेड़ा में आचार्य दीपक पुरोहित जी के निर्देशन में प्रत्येक हवन व पूजन कार्य वैदिक मर्यादा, शुद्ध मंत्रोच्चार और पूर्ण पवित्रता के साथ संपन्न कराया जाता है। भक्तों को संकल्प से लेकर पूर्णाहुति तक हर चरण की सरल और स्पष्ट जानकारी दी जाती है।",
+                "Under the guidance of Acharya Deepak Purohit Ji at Maa Baglamukhi Siddhapeeth in Nalkheda, every havan and pooja is performed with Vedic discipline, pure mantra chanting, and complete sanctity, guiding devotees clearly from sankalp to purnahuti."
+              )}
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs sm:text-sm text-stone-800">
+              {PANDIT_HIGHLIGHTS.map((item, idx) => (
+                <div key={idx} className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                  <span>{t(item.hi, item.en)}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-bold px-4 py-2.5 text-xs sm:text-sm transition"
+              >
+                <BookOpen className="w-4 h-4 text-saffron-light" />
+                <span>{t("आचार्य जी के बारे में पढ़ें", "About Acharya Ji")}</span>
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-maroon-dark border border-saffron font-bold px-4 py-2.5 text-xs sm:text-sm transition"
+              >
+                <span>{t("संकल्प हेतु संपर्क करें →", "Contact for Sankalp →")}</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Featured Havan Packages */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-7">
         <div className="text-center space-y-2 animate-fade-up">
           <p className="text-xs sm:text-sm font-bold text-saffron-dark tracking-wider">
@@ -273,7 +369,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Testimonials Section */}
+      {/* 4. Testimonials Section */}
       <TestimonialsSection />
     </div>
   );
